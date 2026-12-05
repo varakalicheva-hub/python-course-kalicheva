@@ -20,34 +20,85 @@
 
 def leaf_packages(graph: dict[str, set[str]]) -> set[str]:
     """Пакеты, от которых никто не зависит."""
-    # TODO: реализовать
-    pass
+    all = set()
+    for deps in graph.values():
+        all.update(deps)
+    return {i for i in graph if i not in all}
 
 
 def root_packages(graph: dict[str, set[str]]) -> set[str]:
     """Пакеты без зависимостей."""
-    # TODO: реализовать
-    pass
+    return {i for i, deps in graph.items() if len(deps) == 0}
 
 
 def has_cycle(graph: dict[str, set[str]]) -> bool:
-    """True, если есть цикл зависимостей."""
-    # TODO: реализовать
-    pass
+    visited = set()
+
+    for start in graph:
+        if start in visited:
+            continue
+
+        stack = [(start, {start})]
+
+        while stack:
+            node, path = stack.pop()
+            visited.add(node)
+
+            if node in graph:
+                for dep in graph[node]:
+                    if dep in path:
+                        return True
+                    if dep not in visited:
+                        stack.append((dep, path | {dep}))
+
+    return False
 
 
 def topo_order(graph: dict[str, set[str]]) -> list[str]:
     """Топологический порядок или [] при цикле."""
-    # TODO: реализовать
-    pass
+    deps_count = {}
+    for name in graph:
+        deps_count[name] = len(graph[name])
 
+    ready = {name for name in deps_count if deps_count[name] == 0}
+    result = []
 
+    while ready:
+        name = ready.pop()
+        result.append(name)
+
+    for other in graph:
+            if name in graph[other]:
+                deps_count[other] -= 1
+                if deps_count[other] == 0:
+                    ready.add(other)
+
+    if len(result) != len(graph):
+        return []
+    return result
+
+   
 def transitive_counts(graph: dict[str, set[str]]) -> dict[str, int]:
     """{пакет: число всех достижимых зависимостей}."""
-    # TODO: реализовать
-    pass
+    result = {}
 
+    for start in graph:
+        seen = set()
+        stack = list(graph[start])
 
+        while stack:
+            name = stack.pop()
+            if name not in seen:
+                seen.add(name)
+                if name in graph:
+                    for dep in graph[name]:
+                        if dep not in seen:
+                            stack.append(dep)
+
+        seen.discard(start)
+        result[start] = len(seen)
+
+    return result
 # ============================================================
 # Assert-тесты
 # ============================================================

@@ -53,21 +53,58 @@ def actions_by_user(path: str) -> dict[str, set[str]]:
             d[user].add(action)
     return
 
-#   6.4. Вернуть кортеж (user, action, count) — самая частая пара
-#        (пользователь, действие); при равенстве — лексикографически
-#        меньшая пара. Считать через while по списку пар.
+
 def top_user_action(path: str) -> tuple[str | None, str | None, int]:
     """Самая частая пара (user, action) и её count."""
-    # TODO: реализовать
-    pass
+    counts = {}
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            time, user, action = line.strip().split()
+            pair = (user, action)
+            if pair not in counts:
+                counts[pair] = 1
+            else:
+                counts[pair] += 1
+
+    items = list(counts.items())
+    best_pair, best_count = items[0]
+    i = 1
+
+    while i < len(items):
+        pair, count = items[i]
+        if count > best_count or (count == best_count and pair < best_pair):
+            best_pair = pair
+            best_count = count
+        i += 1
+
+    return (best_pair[0], best_pair[1], best_count)
+
 
 #   6.5. Вернуть список пользователей, у которых есть действие "login",
 #        но нет "logout" (в порядке первого появления в файле).
 #        Использовать enumerate и множества.
 def logged_in_not_out(path: str) -> list[str]:
     """Пользователи с login, но без logout, в порядке появления."""
-    # TODO: реализовать
-    pass
+    users_order = {}
+    logged_in = set()
+    logged_out = set()
+    with open(path, "r", encoding="utf-8") as f:
+        for i, line in enumerate(f):
+            time, user, action = line.strip().split()
+        users_order[user] = i
+
+        if action == 'login':
+            logged_in.add(user)
+        elif action == 'logout':
+            logged_out.add(user)
+
+    only_login = logged_in - logged_out
+
+    result = []
+    for user in users_order:
+        if user in only_login:
+            result.appemd(user)
+    return result
 
 
 # ============================================================

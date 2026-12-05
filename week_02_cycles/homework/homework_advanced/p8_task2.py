@@ -19,34 +19,59 @@
 
 
 def all_ids(events: list[tuple[int, int, str]]) -> set[int]:
-    """Множество всех event_id."""
-    # TODO: реализовать
-    pass
+    return {event[0] for event in events}
 
 
 def best_priority(events: list[tuple[int, int, str]]) -> dict[int, int]:
     """{event_id: максимальный приоритет}."""
-    # TODO: реализовать
-    pass
+    return {event_id: priority for event_id, priority, _ in unique_events(events)}
 
 
 def unique_events(events: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:
     """Уникальные события с лучшим приоритетом в порядке первого появления."""
-    # TODO: реализовать
-    pass
-
+    best_id = {}
+    for event in events:
+        event_id = event[0]
+        priority = event[1]
+        
+        if event_id not in best_id:
+            best_id[event_id] = event
+        elif priority > best_id[event_id][1]:
+            best_id[event_id] = event
+            
+    return list(best_id.values())
 
 def top_event(events: list[tuple[int, int, str]]) -> tuple[int | None, str | None]:
     """(event_id, payload) события с максимальным приоритетом."""
-    # TODO: реализовать
-    pass
+    uniques = unique_events(events)
+    if len(uniques) == 0:
+        return (None, None)
+    
+    best_id, best_priority, best_payload = uniques[0]
+    
+    for event_id, priority, payload in uniques:
+        if priority > best_priority:
+            best_id = event_id
+            best_priority = priority
+            best_payload = payload
+        elif priority == best_priority and event_id < best_id:
+            best_id = event_id
+            best_payload = payload
+            
+    return (best_id, best_payload)
+
 
 
 def payload_id_counts(events: list[tuple[int, int, str]]) -> dict[str, int]:
     """{payload: число уникальных id} в порядке первого появления payload."""
-    # TODO: реализовать
-    pass
-
+    counts = {}
+    for event_id, priority, payload in unique_events(events):
+        if payload not in counts:
+            counts[payload] = 1
+        else:
+            counts[payload] += 1
+            
+    return counts
 
 # ============================================================
 # Assert-тесты

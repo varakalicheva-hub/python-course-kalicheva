@@ -19,33 +19,90 @@
 
 def time_span(sessions: list[tuple[str, int, int]]) -> tuple[int | None, int | None]:
     """Общий диапазон времени."""
-    # TODO: реализовать
-    pass
+    min_start = min(s[1] for s in sessions)
+    max_end = max(s[2] for s in sessions)
+    return (min_start, max_end)
 
 
 def sorted_sessions(sessions: list[tuple[str, int, int]]) -> list[tuple[str, int, int]]:
     """Сортировка по (start, user)."""
-    # TODO: реализовать
-    pass
+    temp = [(start, user, end) for user, start, end in sessions]
+    temp.sort()
+    return [(user, start, end) for start, user, end in temp]
 
 
 def max_concurrent(sessions: list[tuple[str, int, int]]) -> int:
     """Максимальное число одновременно активных сессий."""
-    # TODO: реализовать
-    pass
+    events = []
+    for user, start, end in sessions:
+        events.append((start, 1))
+        events.append((end, -1))
 
+    events.sort()
+
+    active = 0
+    max_active = 0
+    i = 0
+    while i < len(events):
+        active += events[i][1]
+        if active > max_active:
+            max_active = active
+        i += 1
+
+    return max_active
 
 def contained_users(sessions: list[tuple[str, int, int]]) -> set[str]:
     """Пользователи с интервалом, вложенным в другой интервал."""
-    # TODO: реализовать
-    pass
+    result = set()
+    n = len(sessions)
+    i = 0
+
+    while i < n:
+        user1, start1, end1 = sessions[i]
+        j = 0
+        while j < n:
+            if i != j:
+                user2, start2, end2 = sessions[j]
+                if start2 <= start1 and end1 <= end2 and (start1, end1) != (start2, end2):
+                    result.add(user1)
+            j += 1
+        i += 1
+
+    return result
 
 
 def merged_duration_by_user(sessions: list[tuple[str, int, int]]) -> dict[str, int]:
     """{user: длина объединения его интервалов}."""
-    # TODO: реализовать
-    pass
+    by_user = {}
+    for user, start, end in sessions:
+        if user not in by_user:
+            by_user[user] = []
+        by_user[user].append((start, end))
 
+    result = {}
+    for user in by_user:
+        intervals = by_user[user]
+        intervals.sort()
+
+        total = 0
+        cur_start, cur_end = intervals[0]
+        i = 1
+
+        while i < len(intervals):
+            next_start, next_end = intervals[i]
+            if next_start <= cur_end:
+                if next_end > cur_end:
+                    cur_end = next_end
+            else:
+                total += cur_end - cur_start
+                cur_start = next_start
+                cur_end = next_end
+            i += 1
+
+        total += cur_end - cur_start
+        result[user] = total
+
+    return result
 
 # ============================================================
 # Assert-тесты
