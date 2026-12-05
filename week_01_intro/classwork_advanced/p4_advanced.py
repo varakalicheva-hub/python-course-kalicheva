@@ -81,11 +81,14 @@ def parse_name_age(s: str) -> str:
 
 def format_receipt(product: str, cost: float, amount: int) -> str:
     
-    return (f"Product: {product}\n"
-            f"Cost: {cost:>10.2f}\n"
-            f"Amount: {amount}\n"
-            f"{'-' * 20}\n"
-            f"Overall: {cost * amount:>10.2f}")
+    lines = [
+    f"  Product: {product}",
+    f"     Cost: {cost:>10.2f}",
+    f"   Amount: {amount:>10d}",
+    "- - - - - - - - - - - - - - - - - - - -",
+    f"  Overall: {value:>10.2f}",
+    ]
+    return "\n".join(lines)
 
 # ============================================================
 # Задача 4.1. Точный расчёт стоимости (Decimal)

@@ -12,10 +12,9 @@
 
 def main():
     length = 12
-    weigh = 5
-    s = 12
-    S = length*weigh
-    P=2*(length+weigh)
+    weight = 5
+    S = length*weight
+    P=2*(length+weight)
     print(S)
     print(P)
 

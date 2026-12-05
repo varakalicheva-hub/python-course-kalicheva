@@ -37,13 +37,13 @@ def has_duplicates_slow(nums: list) -> bool:
 
 
 def has_duplicates_fast(nums: list) -> bool:
-    """
-    Улучшенное решение.
-    Подсказка: используйте set для хранения уже встреченных чисел.
-    Ожидаемая сложность: O(n) по времени, O(n) по памяти.
-    """
-    # TODO: реализовать
-    raise NotImplementedError
+
+    seen = set()
+    for num in nums:
+        if num in seen:
+            return True
+    seen.add(num)
+    return False
 
 
 # ============================================================
