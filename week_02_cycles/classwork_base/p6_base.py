@@ -141,7 +141,7 @@ def task_2_3():
 
 def task_2_4():
     year=int(input())
-    year % 4 == 0 and (year % 400 == 0 or year % 100 != 0)
+    leap=year % 4 == 0 and (year % 400 == 0 or year % 100 != 0)
     print(leap)
 
 # ------------------------------------------------------------
@@ -356,6 +356,13 @@ def task_4_3():
 
 def task_4_4():
     # positive even
+    x = 12
+    if x > 0 and x % 2 == 0:
+        print("positive even")
+    elif x > 0:
+        print("positive odd")
+    else:
+        print("non-positive")
 
 
 # ------------------------------------------------------------
@@ -363,14 +370,14 @@ def task_4_4():
 # ------------------------------------------------------------
 # Перепишите код из 4.4 через and / elif — без вложенных if.
 
-    def task_4_5():
-        x = 12
-        if x > 0 and x % 2 == 0:
-            print("positive even")
-        elif x < 0 and x % 2 != 0:
-            print("positive odd")
-        else:
-            print("non-positive")
+def task_4_5():
+    x = 12
+    if x > 0 and x % 2 == 0:
+        print("positive even")
+    elif x < 0 and x % 2 != 0:
+        print("positive odd")
+    else:
+        print("non-positive")
 
 
 # ------------------------------------------------------------
@@ -381,8 +388,12 @@ def task_4_4():
 
 def task_4_6():
     number = int(input())
-    if number > 0 and number % 2 == 0:
-        print("положительное четное")
+    if number > 0: 
+        if number % 2 == 0:
+            print("положительное четное")
+        else:
+            print("положительное нечётное")
+    
     elif number < 0:
         if number % 3 == 0:
             print("делится на 3")
@@ -466,7 +477,6 @@ def task_5_5():
 def task_5_6():
     my_str = input()
     print(my_str[1:-1])
-task_5_6()
 
 # ============================================================
 # Тема 6. Регулярные выражения

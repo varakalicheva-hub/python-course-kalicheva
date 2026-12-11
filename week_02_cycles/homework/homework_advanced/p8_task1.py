@@ -27,18 +27,18 @@ def user_line_counts(path: str) -> dict[str, int]:
         for line in f:
             time, user, action = line.strip().split()
             if user not in count:
-                count[user]+=1
-            else:
                 count[user]=1
-        return count
+            else:
+                count[user]+=1
+    return count
 
 
 def all_actions(path: str) -> set[str]:
     actions = []
     with open(path, "r", encoding="utf-8") as f:
-            for line in f:
-                time, user, action = line.strip().split()
-                actions.append(action)
+        for line in f:
+            time, user, action = line.strip().split()
+            actions.append(action)
     return set(actions)
 
 
@@ -46,12 +46,12 @@ def actions_by_user(path: str) -> dict[str, set[str]]:
     """{user: множество действий}."""
     d = {}
     with open(path, "r", encoding="utf-8") as f:
-            for line in f:
-                time, user, action = line.strip().split()
+        for line in f:
+            time, user, action = line.strip().split()
             if user not in d:
                 d[user]=set()
             d[user].add(action)
-    return
+    return d
 
 
 def top_user_action(path: str) -> tuple[str | None, str | None, int]:
@@ -65,7 +65,10 @@ def top_user_action(path: str) -> tuple[str | None, str | None, int]:
                 counts[pair] = 1
             else:
                 counts[pair] += 1
-
+    
+    if not counts:
+        return (None, None, 0)
+    
     items = list(counts.items())
     best_pair, best_count = items[0]
     i = 1
@@ -91,19 +94,19 @@ def logged_in_not_out(path: str) -> list[str]:
     with open(path, "r", encoding="utf-8") as f:
         for i, line in enumerate(f):
             time, user, action = line.strip().split()
-        users_order[user] = i
+            users_order[user] = i
 
-        if action == 'login':
-            logged_in.add(user)
-        elif action == 'logout':
-            logged_out.add(user)
+            if action == 'login':
+                logged_in.add(user)
+            elif action == 'logout':
+                logged_out.add(user)
 
     only_login = logged_in - logged_out
 
     result = []
     for user in users_order:
         if user in only_login:
-            result.appemd(user)
+            result.append(user)
     return result
 
 

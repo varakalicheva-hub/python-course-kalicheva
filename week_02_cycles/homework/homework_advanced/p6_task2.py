@@ -57,9 +57,9 @@ def hw_2_3_valid(exp: int, perf: int) -> bool:
 
 
 def hw_2_4_line(exp: int, perf: int) -> str:
-   сategory = hw_2_1_category(exp, perf)
+   category = hw_2_1_category(exp, perf)
    bonus = hw_2_2_bonus(exp, perf)
-   return f'{сategory}:{bonus}'
+   return f'{category}:{bonus}'
 
 
 def hw_2_5_big_bonus(exp: int, perf: int) -> bool:

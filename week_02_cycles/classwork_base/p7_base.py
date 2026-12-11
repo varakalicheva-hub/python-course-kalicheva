@@ -36,7 +36,7 @@ def task_1_1():
 #     print(i)
 
 def task_1_2():
-    for i in range(0, 4):
+    for i in range(0, 5):
         print(i)
 
 
@@ -66,9 +66,6 @@ def task_1_4():
         total += i
     print(total)
 
-#2 
-#5 
-#9
 #14 
 
 # ------------------------------------------------------------
@@ -194,7 +191,7 @@ def task_2_6():
 # print(nums)
 
 def task_3_1():
-    [1, 2, 3]
+    # [1, 2, 3]
     pass
 
 
@@ -334,7 +331,7 @@ def task_4_5():
     for row in matrix:
         for x in row:
             count+=1
-    print(count)
+    print(matrix[0][0] + matrix[0][1] + matrix[1][0] + matrix[1][1])
 
 
 # ------------------------------------------------------------
@@ -344,10 +341,10 @@ def task_4_5():
 # и сохраните в список списков. Выведите его.
 
 def task_4_6():
-    list = []
-    for str in range(3):
-        list.append(input().split())
-    print(list)
+    rows = []
+    for i in range(3):
+        rows.append(input().split())
+    print(rows)
 
 # ============================================================
 # Тема 5. List comprehension
@@ -396,7 +393,7 @@ def task_5_3():
 # print(res)
 
 def task_5_4():
-    ['even', 'odd', 'even', 'odd']
+    # ['even', 'odd', 'even', 'odd']
     pass
 
 

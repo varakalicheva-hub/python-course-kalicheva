@@ -19,6 +19,8 @@
 
 def time_span(sessions: list[tuple[str, int, int]]) -> tuple[int | None, int | None]:
     """Общий диапазон времени."""
+    if not sessions:
+        return (None, None)
     min_start = min(s[1] for s in sessions)
     max_end = max(s[2] for s in sessions)
     return (min_start, max_end)

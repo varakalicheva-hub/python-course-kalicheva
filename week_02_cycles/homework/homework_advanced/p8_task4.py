@@ -67,7 +67,7 @@ def topo_order(graph: dict[str, set[str]]) -> list[str]:
         name = ready.pop()
         result.append(name)
 
-    for other in graph:
+        for other in graph:
             if name in graph[other]:
                 deps_count[other] -= 1
                 if deps_count[other] == 0:

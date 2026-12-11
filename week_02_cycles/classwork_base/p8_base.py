@@ -52,11 +52,11 @@ def task_1_2():
 # Что не так и как исправить?
 
 def task_1_3():
-    # нет отступа после while
+    # нет отступа после while и цикл бесконечный
     i = 0
     while i < 3:
         print(i)
-    pass
+        i += 1
 
 
 # ------------------------------------------------------------
@@ -101,7 +101,7 @@ def task_1_6():
     n = input()
 
     while len(n)!= 0:
-        сount = int(n[0])
+        count += int(n[0])
         n = n[1:]
     
     print(count)
@@ -132,7 +132,7 @@ def task_2_1():
 
 def task_2_2():
     words = ["a", "b"]
-    for i, w in words:
+    for i, w in enumerate(words, start=1):
         print(i, w)
 
 # ------------------------------------------------------------
@@ -264,9 +264,10 @@ def task_3_5():
 
 def task_3_6():
     n1, n2, n3 = map(int, input().split())
-    sum = n1+n2+n3
-    maximum = max(n1, n2, n3)
-    print(maximum)
+    nums = (n1, n2, n3)
+    maximum = max(nums)
+    total = sum(nums)
+    print(total,maximum)
 
 
 # ============================================================
